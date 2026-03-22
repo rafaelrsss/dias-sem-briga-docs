@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dias Sem Briga</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; background: #f9fafb; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    .container { max-width: 520px; text-align: center; padding: 40px 20px; }
+    h1 { font-size: 1.8rem; color: #00796B; margin-bottom: 8px; }
+    h2 { font-size: 1.3rem; color: #00796B; margin-bottom: 8px; }
+    p { margin-bottom: 24px; font-size: 0.95rem; color: #666; }
+    .links { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+    a.btn { display: block; padding: 14px 20px; background: #00796B; color: white; text-decoration: none; border-radius: 8px; font-weight: 500; transition: background 0.2s; }
+    a.btn:hover { background: #00695C; }
+    .section-divider { border: none; border-top: 1px solid #e0e0e0; margin: 32px 0; }
+    .pro-section { background: #f0faf8; border-radius: 12px; padding: 28px 24px; text-align: left; }
+    .pro-section h2 { text-align: center; margin-bottom: 12px; }
+    .pro-section p { margin-bottom: 16px; font-size: 0.9rem; }
+    .pro-section ul { list-style: none; padding: 0; margin-bottom: 20px; }
+    .pro-section ul li { padding: 8px 0; font-size: 0.9rem; color: #444; border-bottom: 1px solid #e8f5e9; }
+    .pro-section ul li:last-child { border-bottom: none; }
+    .pro-section ul li::before { content: "\2713  "; color: #00796B; font-weight: bold; }
+    a.btn-outline { display: inline-block; padding: 12px 24px; border: 2px solid #00796B; color: #00796B; text-decoration: none; border-radius: 8px; font-weight: 600; transition: all 0.2s; }
+    a.btn-outline:hover { background: #00796B; color: white; }
+    button.btn-outline { display: inline-block; padding: 12px 24px; border: 2px solid #00796B; color: #00796B; background: transparent; border-radius: 8px; font-weight: 600; transition: all 0.2s; cursor: pointer; }
+    button.btn-outline:hover { background: #00796B; color: white; }
+    .center { text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>❤️ Dias Sem Briga</h1>
+    <p>Acompanhe seus dias sem brigas e construa relacionamentos mais saudáveis.</p>
+    <div class="links">
+      <a class="btn" href="privacy.html">Política de Privacidade</a>
+      <a class="btn" href="terms.html">Termos de Uso</a>
+      <a class="btn" href="lgpd.html">Direitos de Dados (LGPD)</a>
+    </div>
+
+    <hr class="section-divider">
+
+    <div class="pro-section" id="profissionais">
+      <h2>🩺 Para Profissionais de Saúde</h2>
+      <p>Você é psicólogo(a), terapeuta ou coordena uma clínica? O <strong>Dias Sem Briga</strong> pode complementar o seu trabalho com casais e famílias.</p>
+      <ul>
+        <li>Seus pacientes registram conflitos entre sessões com categorias estruturadas</li>
+        <li>Relatórios em PDF com padrões de briga podem ser compartilhados diretamente com você</li>
+        <li>Gamificação incentiva dias sem conflitos, reforçando o progresso terapêutico</li>
+        <li>Código de indicação exclusivo para oferecer desconto aos seus pacientes no plano Pro</li>
+        <li>Sem custo para a clínica — o benefício é mútuo</li>
+      </ul>
+      <p style="font-size: 0.85rem; color: #888; text-align: center;">Interessado(a)? Entre em contato para receber seu código de indicação exclusivo.</p>
+      <div class="center">
+        <div style="display:inline-flex;gap:8px;align-items:center;">
+          <span id="partner-email" style="font-weight:600;color:#00796B">rafbat@protonmail.com</span>
+          <button class="btn-outline" id="copy-email" type="button" onclick="copyEmail()">Copiar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function copyEmail(){
+      const email = document.getElementById('partner-email').textContent.trim();
+      if(!navigator.clipboard){
+        // Fallback for older browsers
+        const range = document.createRange();
+        const sel = window.getSelection();
+        range.selectNodeContents(document.getElementById('partner-email'));
+        sel.removeAllRanges();
+        sel.addRange(range);
+        try { document.execCommand('copy'); alert('Email copiado: ' + email); } catch(e){ alert('Não foi possível copiar. Copie manualmente: ' + email); }
+        sel.removeAllRanges();
+        return;
+      }
+      navigator.clipboard.writeText(email).then(()=>{
+        const btn = document.getElementById('copy-email');
+        const original = btn.textContent;
+        btn.textContent = 'Copiado!';
+        btn.disabled = true;
+        setTimeout(()=>{ btn.textContent = original; btn.disabled = false; }, 1800);
+      }).catch(()=>{
+        alert('Não foi possível copiar automaticamente. Copie manualmente: ' + email);
+      });
+    }
+  </script>
+</body>
+</html>
